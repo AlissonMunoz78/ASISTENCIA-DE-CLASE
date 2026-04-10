@@ -1,15 +1,17 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Platform, StyleSheet, TouchableOpacity } from 'react-native';
 
-import { Collapsible } from '@/components/ui/collapsible';
 import { ExternalLink } from '@/components/external-link';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Collapsible } from '@/components/ui/collapsible';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Fonts } from '@/constants/theme';
 
 export default function TabTwoScreen() {
+  const router = useRouter();
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
@@ -94,6 +96,19 @@ export default function TabTwoScreen() {
           ),
         })}
       </Collapsible>
+      <Collapsible title="Registro de Asistencia">
+        <ThemedText>
+          Accede a la pantalla de registro de asistencia para la clase de Desarrollo de Aplicaciones Móviles.
+        </ThemedText>
+        <TouchableOpacity
+          style={styles.attendanceButton}
+          onPress={() => router.push('/attendance')}
+          accessibilityRole="button"
+          accessibilityLabel="Ir a Registro de Asistencia"
+        >
+          <ThemedText style={styles.attendanceButtonText}>Ir a Registro de Asistencia</ThemedText>
+        </TouchableOpacity>
+      </Collapsible>
     </ParallaxScrollView>
   );
 }
@@ -108,5 +123,18 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: 'row',
     gap: 8,
+  },
+  attendanceButton: {
+    backgroundColor: '#0000FF',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 5,
+    marginTop: 10,
+    alignSelf: 'center',
+  },
+  attendanceButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
